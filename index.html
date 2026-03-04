@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayra — Ainda é tempo de reacender sua chama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ayra: {
+                            terracota: '#A53A3A',
+                            terracotaLight: '#C45C4A',
+                            azul: '#1E4A5C',
+                            azulDark: '#153845',
+                            creme: '#F5F0EB',
+                            coral: '#E8D5C4',
+                            ouro: '#D4A574'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .text-gradient {
+            background: linear-gradient(135deg, #A53A3A 0%, #D4A574 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #A53A3A 0%, #8B3030 50%, #1E4A5C 100%);
+        }
+        .pattern-dots {
+            background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-ayra-creme overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <svg class="w-8 h-8 text-white" viewBox="0 0 40 40" fill="currentColor">
+                    <path d="M20 5C15 15 10 20 10 25C10 32 14 38 20 38C26 38 30 32 30 25C30 20 25 15 20 5Z" opacity="0.8"/>
+                    <path d="M20 5C18 12 15 18 15 23C15 28 17 32 20 32C23 32 25 28 25 23C25 18 22 12 20 5Z" fill="currentColor"/>
+                </svg>
+                <span class="text-2xl font-serif font-semibold text-white tracking-wide">ayra</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-white/90 text-sm font-medium">
+                <a href="#pilares" class="hover:text-white transition-colors">Os 3 Pilares</a>
+                <a href="#como-funciona" class="hover:text-white transition-colors">Como Funciona</a>
+                <a href="#depoimentos" class="hover:text-white transition-colors">Histórias</a>
+                <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+            </div>
+            <button onclick="scrollToSection('oferta')" class="bg-white text-ayra-terracota px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-ayra-creme transition-all transform hover:scale-105 shadow-lg">
+                Quero começar
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen hero-bg flex items-center overflow-hidden">
+        <div class="absolute inset-0 pattern-dots opacity-30"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-ayra-azul/20 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-ayra-terracotaLight/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="text-white space-y-8 animate-fade-up">
+                <div class="inline-block px-4 py-2 glass-effect rounded-full text-sm font-medium tracking-wider uppercase">
+                    Para mulheres 45+
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl leading-tight font-medium">
+                    Ainda é <span class="italic text-ayra-coral">tempo</span> de reacender sua chama
+                </h1>
+                <p class="text-xl text-white/90 leading-relaxed max-w-lg">
+                    Uma experiência transformadora para organizar sua vida, conquistar independência financeira e redescobrir a alegria de viver plenamente.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <button onclick="scrollToSection('oferta')" class="bg-white text-ayra-terracota px-8 py-4 rounded-full font-semibold text-lg hover:bg-ayra-creme transition-all transform hover:scale-105 shadow-2xl flex items-center justify-center gap-2">
+                        Quero transformar minha vida
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </button>
+                    <button onclick="scrollToSection('como-funciona')" class="glass-effect text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-all flex items-center justify-center">
+                        Como funciona
+                    </button>
+                </div>
+                <div class="flex items-center gap-4 pt-6 text-sm text-white/80">
+                    <div class="flex -space-x-3">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-white" alt="Mulher 1">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-white" alt="Mulher 2">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-white" alt="Mulher 3">
+                    </div>
+                    <p>+500 mulheres já transformaram suas vidas</p>
+                </div>
+            </div>
+            <div class="relative hidden md:block">
+                <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&h=1000&fit=crop" alt="Mulher madura confiante" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ayra-azul/60 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 right-8 text-white">
+                        <p class="font-serif text-2xl italic">"Aos 52, finalmente me sinto dona da minha vida"</p>
+                        <p class="text-sm mt-2 opacity-90">— Ana Paula, participante Ayra</p>
+                    </div>
+                </div>
+                <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-ayra-ouro/20 rounded-full blur-2xl"></div>
+                <div class="absolute -top-6 -left-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6 text-center scroll-reveal">
+            <h2 class="font-serif text-4xl md:text-5xl text-ayra-azul mb-6">Você se sente presa em uma rotina que não te pertence mais?</h2>
+            <p class="text-xl text-gray-600 leading-relaxed mb-16 max-w-3xl mx-auto">
+                Entre responsabilidades, contas para pagar e a sensação de que o tempo está passando, muitas mulheres esquecem de si mesmas. Mas existe uma outra forma de viver.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-2xl bg-ayra-creme border border-ayra-coral/30 hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-ayra-terracota/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-ayra-terracota" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-ayra-azul mb-3">Sem tempo para si</h3>
+                    <p class="text-gray-600">Cuidando de todos, menos de você mesma. A culpa de parar parece maior que o cansaço.</p>
+                </div>
+                
+                <div class="p-8 rounded-2xl bg-ayra-creme border border-ayra-coral/30 hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-ayra-terracota/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-ayra-terracota" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-ayra-azul mb-3">Insegurança financeira</h3>
+                    <p class="text-gray-600">Dependendo de outros, sem clareza sobre o próprio dinheiro. O futuro parece incerto.</p>
+                </div>
+                
+                <div class="p-8 rounded-2xl bg-ayra-creme border border-ayra-coral/30 hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-ayra-terracota/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-ayra-terracota" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-ayra-azul mb-3">Alegria adormecida</h3>
+                    <p class="text-gray-600">Aquela sensação de que a vida virou apenas obrigações. Onde foi parar sua luz?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution/Pillars Section -->
+    <section id="pilares" class="py-24 bg-ayra-azul text-white relative overflow-hidden">
+        <div class="absolute inset-0 pattern-dots opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-ayra-ouro font-medium tracking-wider uppercase text-sm">Nossa Metodologia</span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-6">Três pilares para sua transformação</h2>
+                <p class="text-xl text-white/80 max-w-2xl mx-auto">Uma jornada integrada que cuida de todas as dimensões da sua vida</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Pilar 1 -->
+                <div class="group relative bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:bg-white/10 transition-all duration-500 scroll-reveal">
+                    <div class="absolute -top-6 left-8 w-12 h-12 bg-ayra-terracota rounded-2xl flex items-center justify-center text-2xl font-serif shadow-lg group-hover:scale-110 transition-transform">01</div>
+                    <div class="mt-6">
+                        <h3 class="font-serif text-2xl mb-4 text-ayra-coral">Organização da Vida</h3>
+                        <ul class="space-y-3 text-white/80">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-ayra-ouro mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                Gestão do tempo que respeita seus ciclos
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-ayra-ouro mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                Sistemas práticos para casa e trabalho
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-ayra-ouro mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                Redefinição de prioridades e propósito
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="group relative bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:bg-white/10 transition-all duration-500 scroll-reveal" style="transition-delay: 0.1s;">
+                    <div class="absolute -top-6 left-8 w-12 h-12 bg-ayra-terracota rounded-2xl flex items-center justify-center text-2xl font-serif shadow-lg group-hover:scale-110 transition-transform">02</div>
+                    <div class="mt-6">
+                        <h3 class="font-serif text-2xl mb-4 text-ayra-coral">Independência Financeira</h3>
+                        <ul class="space-y-3 text-white/80">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-ayra-ouro mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                Educação financeira descomplicada
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-ayra-ouro mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                Planejamento para segurança real
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-ayra-ouro mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                Quebra de crenças limitantes sobre dinheiro
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="group relative bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:bg-white/10 transition-all duration-500 scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="absolute -top-6 left-8 w-12 h-12 bg-ayra-terracota rounded-2xl flex items-center justify-center text-2xl font-serif shadow-lg group-hover:scale-110 transition-transform">03</div>
+                    <div class="mt-6">
+                        <h3 class="font-serif text-2xl mb-4 text-ayra-coral">Alegria de Viver</h3>
+                        <ul class="space-y-3 text-white/80">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-ayra-ouro mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                Reconexão com prazeres simples
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-ayra-ouro mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                Cuidado integral: corpo, mente e espírito
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-ayra-ouro mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                Comunidade de mulheres que se apoiam
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="como-funciona" class="py-24 bg-ayra-creme">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-ayra-azul mb-6">Como funciona a experiência Ayra</h2>
+                <p class="text-xl text-gray-600">Uma jornada de 12 semanas em três fases</p>
+            </div>
+
+            <div class="space-y-12">
+                <div class="flex flex-col md:flex-row gap-8 items-center scroll-reveal">
+                    <div class="w-full md:w-1/2">
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop" alt="Mulheres conversando" class="w-full h-80 object-cover">
+                            <div class="absolute inset-0 bg-ayra-terracota/20"></div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 space-y-4">
+                        <span class="text-ayra-terracota font-semibold tracking-wider uppercase">Fase 1 — Despertar</span>
+                        <h3 class="font-serif text-3xl text-ayra-azul">Semanas 1-4: Mapeamento e Clareza</h3>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            Começamos com um diagnóstico profundo da sua vida atual. Identificamos onde está o desgaste, quais são seus verdadeiros valores e o que você quer cultivar daqui para frente. Ferramentas práticas de organização são implementadas desde o primeiro dia.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row-reverse gap-8 items-center scroll-reveal">
+                    <div class="w-full md:w-1/2">
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&h=600&fit=crop" alt="Planejamento financeiro" class="w-full h-80 object-cover">
+                            <div class="absolute inset-0 bg-ayra-azul/20"></div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 space-y-4">
+                        <span class="text-ayra-terracota font-semibold tracking-wider uppercase">Fase 2 — Estruturação</span>
+                        <h3 class="font-serif text-3xl text-ayra-azul">Semanas 5-8: Fundações Sólidas</span>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            Aprofundamos na reorganização financeira e na criação de sistemas sustentáveis. Você constrói um plano financeiro realista, aprende a investir com segurança e cria rotinas que funcionam para a sua realidade, não contra ela.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-8 items-center scroll-reveal">
+                    <div class="w-full md:w-1/2">
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=800&h=600&fit=crop" alt="Mulheres celebrando" class="w-full h-80 object-cover">
+                            <div class="absolute inset-0 bg-ayra-terracota/20"></div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 space-y-4">
+                        <span class="text-ayra-terracota font-semibold tracking-wider uppercase">Fase 3 — Florescer</span>
+                        <h3 class="font-serif text-3xl text-ayra-azul">Semanas 9-12: Integração e Celebração</h3>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            O foco volta para o prazer e a alegria. Integrando tudo o que aprendeu, você redefine sua relação consigo mesma, com o dinheiro e com o tempo. Fechamos com um ritual de celebração da sua nova fase.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="depoimentos" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-ayra-azul mb-6">Histórias de transformação</h2>
+                <p class="text-xl text-gray-600">Mulheres que reacenderam suas chamas</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-ayra-creme rounded-3xl p-8 relative scroll-reveal">
+                    <div class="text-ayra-terracota text-6xl font-serif absolute top-4 left-6 opacity-30">"</div>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-6 relative z-10 pt-4">
+                        Aos 48 anos, achei que era tarde demais para aprender a investir. Na Ayra, descobri que não só era possível, como era urgente. Hoje tenho minha reserva de emergência e um portfólio crescendo.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face" class="w-14 h-14 rounded-full object-cover" alt="Maria">
+                        <div>
+                            <p class="font-semibold text-ayra-azul">Maria Helena, 51</p>
+                            <p class="text-sm text-gray-500">Professora aposentada</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-ayra-creme rounded-3xl p-8 relative scroll-reveal" style="transition-delay: 0.1s;">
+                    <div class="text-ayra-terracota text-6xl font-serif absolute top-4 left-6 opacity-30">"</div>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-6 relative z-10 pt-4">
+                        Finalmente parei de me sentir culpada por querer tempo para mim. Aprendi a organizar minha casa e minha vida de forma que sobra energia para o que eu amo: pintar e viajar.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face" class="w-14 h-14 rounded-full object-cover" alt="Cristina">
+                        <div>
+                            <p class="font-semibold text-ayra-azul">Cristina, 55</p>
+                            <p class="text-sm text-gray-500">Empresária</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-ayra-creme rounded-3xl p-8 relative scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="text-ayra-terracota text-6xl font-serif absolute top-4 left-6 opacity-30">"</div>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-6 relative z-10 pt-4">
+                        O grupo de mulheres foi o diferencial. Compartilhar vulnerabilidades e vitórias com quem entende essa fase da vida é curativo. Saí da experiência com amigas para a vida toda.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" class="w-14 h-14 rounded-full object-cover" alt="Beatriz">
+                        <div>
+                            <p class="font-semibold text-ayra-azul">Beatriz, 47</p>
+                            <p class="text-sm text-gray-500">Médica</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Section -->
+    <section id="oferta" class="py-24 bg-ayra-terracota relative overflow-hidden">
+        <div class="absolute inset-0 pattern-dots opacity-20"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-ayra-azul/20 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden scroll-reveal">
+                <div class="grid md:grid-cols-2">
+                    <div class="p-10 md:p-12 space-y-6">
+                        <div class="inline-block px-4 py-2 bg-ayra-terracota/10 text-ayra-terracota rounded-full text-sm font-semibold">
+                            Turma aberta — Vagas limitadas
+                        </div>
+                        <h2 class="font-serif text-4xl text-ayra-azul">Experiência de Transformação Ayra</h2>
+                        <p class="text-gray-600 text-lg">12 semanas de imersão completa nos 3 pilares: Organização, Finanças e Alegria.</p>
+                        
+                        <div class="space-y-4 pt-4">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-6 h-6 text-ayra-terracota" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span class="text-gray-700">Encontros semanais ao vivo (gravações disponíveis)</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-6 h-6 text-ayra-terracota" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span class="text-gray-700">Grupo exclusivo de apoio no WhatsApp</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-6 h-6 text-ayra-terracota" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span class="text-gray-700">Workbooks e ferramentas práticas</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-6 h-6 text-ayra-terracota" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span class="text-gray-700">2 sessões individuais de mentoria</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-6 h-6 text-ayra-terracota" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span class="text-gray-700">Acesso vitalício à comunidade</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 border-t border-gray-200">
+                            <div class="flex items-baseline gap-2 mb-2">
+                                <span class="text-3xl font-serif text-gray-400 line-through">R$ 2.497</span>
+                                <span class="bg-ayra-terracota text-white px-3 py-1 rounded-full text-sm font-semibold">40% OFF</span>
+                            </div>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-5xl font-serif text-ayra-terracota font-bold">R$ 1.497</span>
+                                <span class="text-gray-500">ou 12x R$ 149</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">Garantia de 7 dias ou seu dinheiro de volta</p>
+                        </div>
+
+                        <button class="w-full bg-ayra-terracota text-white py-4 rounded-full font-semibold text-lg hover:bg-ayra-terracotaLight transition-all transform hover:scale-[1.02] shadow-xl flex items-center justify-center gap-2">
+                            Quero garantir minha vaga
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </button>
+                        
+                        <p class="text-center text-sm text-gray-500">Próxima turma inicia em 15 de Março</p>
+                    </div>
+                    
+                    <div class="relative bg-ayra-azul hidden md:block">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&h=1000&fit=crop" alt="Mulher transformada" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-overlay">
+                        <div class="absolute inset-0 bg-gradient-to-br from-ayra-azul/90 to-ayra-terracota/60"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-center p-12 text-white">
+                            <p class="font-serif text-3xl italic leading-relaxed mb-6">
+                                "A chama da sua nova fase está apenas esperando a permissão para brilhar novamente."
+                            </p>
+                            <p class="text-ayra-coral font-medium">— Equipe Ayra</p>
+                            
+                            <div class="mt-12 space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    </div>
+                                    <span class="text-sm">Método validado por +500 mulheres</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
+                                    </div>
+                                    <span class="text-sm">Ambiente seguro e acolhedor</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                    </div>
+                                    <span class="text-sm">Resultados garantidos ou reembolso</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-serif text-4xl text-ayra-azul mb-6">Perguntas frequentes</h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <div class="border border-gray-200 rounded-2xl overflow-hidden scroll-reveal">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center bg-ayra-creme/30 hover:bg-ayra-creme transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-ayra-azul text-lg">Para qual idade é indicado o programa?</span>
+                        <svg class="w-6 h-6 text-ayra-terracota transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="px-6 py-4 text-gray-600 hidden bg-white">
+                        A Ayra foi criada especialmente para mulheres maduras, geralmente entre 45 e 65 anos, que estão em uma transição de vida e buscam mais autonomia e significado. Mas todas as idades são bem-vindas se você se identifica com essa busca.
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-2xl overflow-hidden scroll-reveal">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center bg-ayra-creme/30 hover:bg-ayra-creme transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-ayra-azul text-lg">Preciso ter conhecimento prévio de finanças?</span>
+                        <svg class="w-6 h-6 text-ayra-terracota transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="px-6 py-4 text-gray-600 hidden bg-white">
+                        Não! O programa foi desenhado para iniciantes. Começamos do zero, com linguagem acessível e sem jargonês financeiro. O importante é a vontade de aprender e transformar sua relação com o dinheiro.
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-2xl overflow-hidden scroll-reveal">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center bg-ayra-creme/30 hover:bg-ayra-creme transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-ayra-azul text-lg">Como são os encontros ao vivo?</span>
+                        <svg class="w-6 h-6 text-ayra-terracota transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="px-6 py-4 text-gray-600 hidden bg-white">
+                        Acontecem toda terça-feira, das 19h30 às 21h, via Zoom. São encontros interativos com conteúdo, exercícios práticos e espaço para tirar dúvidas. Todas as aulas são gravadas e ficam disponíveis por 1 ano.
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-2xl overflow-hidden scroll-reveal">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center bg-ayra-creme/30 hover:bg-ayra-creme transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-ayra-azul text-lg">E se eu não puder acompanhar em tempo real?</span>
+                        <svg class="w-6 h-6 text-ayra-terracota transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="px-6 py-4 text-gray-600 hidden bg-white">
+                        Você terá acesso a todas as gravações no mesmo dia da aula, além dos materiais complementares. Muitas alunas acompanham assim e têm resultados excelentes. O grupo de WhatsApp também está disponível para suporte contínuo.
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-2xl overflow-hidden scroll-reveal">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center bg-ayra-creme/30 hover:bg-ayra-creme transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-ayra-azul text-lg">Qual a política de reembolso?</span>
+                        <svg class="w-6 h-6 text-ayra-terracota transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="px-6 py-4 text-gray-600 hidden bg-white">
+                        Você tem 7 dias de garantia incondicional. Se sentir que o programa não é para você, basta enviar um email e devolvemos 100% do valor investido, sem questionamentos.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-20 bg-ayra-azul text-white text-center">
+        <div class="max-w-3xl mx-auto px-6 scroll-reveal">
+            <h2 class="font-serif text-4xl md:text-5xl mb-6">Ainda é tempo de ser feliz</h2>
+            <p class="text-xl text-white/80 mb-8">A sua nova fase começa com uma decisão. Decida por você hoje.</p>
+            <button onclick="scrollToSection('oferta')" class="bg-ayra-terracota text-white px-10 py-4 rounded-full font-semibold text-lg hover:bg-ayra-terracotaLight transition-all transform hover:scale-105 shadow-2xl inline-flex items-center gap-2">
+                Quero começar minha transformação
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-ayra-azulDark text-white/60 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 40 40" fill="currentColor">
+                    <path d="M20 5C15 15 10 20 10 25C10 32 14 38 20 38C26 38 30 32 30 25C30 20 25 15 20 5Z" opacity="0.8"/>
+                    <path d="M20 5C18 12 15 18 15 23C15 28 17 32 20 32C23 32 25 28 25 23C25 18 22 12 20 5Z" fill="currentColor"/>
+                </svg>
+                <span class="text-xl font-serif text-white">ayra</span>
+            </div>
+            <div class="text-sm">
+                © 2026 Ayra. Todos os direitos reservados.
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                <a href="#" class="hover:text-white transition-colors">Email</a>
+                <a href="#" class="hover:text-white transition-colors">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-ayra-azul/95', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-ayra-azul/95', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // Smooth scroll
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // FAQ Toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
